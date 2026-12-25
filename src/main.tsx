@@ -1,8 +1,23 @@
-import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { App } from "./App";
+import { COPY, DIR, type Lang } from "./content/site";
 import "./index.css";
 
-// Enable dark mode by default
-document.documentElement.classList.add('dark');
+const lang: Lang = /^\/ar(\/|$)/.test(window.location.pathname) ? "ar" : "en";
+const root = document.getElementById("root")!;
+const app = (
+  <StrictMode>
+    <App lang={lang} />
+  </StrictMode>
+);
 
-createRoot(document.getElementById("root")!).render(<App />);
+if (root.firstElementChild) {
+  hydrateRoot(root, app);
+} else {
+  // Dev server only: production pages are prerendered with these already set.
+  document.documentElement.lang = lang;
+  document.documentElement.dir = DIR[lang];
+  document.title = COPY[lang].meta.title;
+  createRoot(root).render(app);
+}
