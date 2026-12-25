@@ -135,7 +135,7 @@ export const en: Copy = {
     items: [
       {
         when: "Since 2025",
-        title: "Frontend development",
+        title: "Software engineer",
         where: "Events platform, name kept private",
         body: "Working on the interface with a team: fixing bugs and shipping changes through pull requests.",
       },
